@@ -155,7 +155,8 @@ mjx-container[jax="SVG"][display="true"] {margin:0; text-align:center;}
   <p>Pedro Dall’Antonia · Tiago da Silva · Daniel Csillag · Salem Lahlou · Diego Mesquita</p>
   <p class="blue">Adaptive Complementary Exploration (ACE)</p>
   <p style="margin-top:24px!important"><strong>Presenter:</strong> Ailin Rasteh<br/><strong>Course Instructor:</strong> Alex Hernandez Garcia</p>
-  <p>GFlowNets paper presentation · November 2026</p></div></div>
+  <p>GFlowNets paper presentation · November 2026</p>
+  <p style="font-size:16px!important">Interactive presentation: <a href="https://aylinraste.github.io/ace-presentation/" target="_blank" style="color:var(--blue);text-decoration:underline">https://aylinraste.github.io/ace-presentation/</a></p></div></div>
   <div class="cite"><span>Dall’Antonia et al. (2026) · Title · arXiv:2602.17827v1</span><span>1 / 17</span></div></section>
 
 
@@ -293,7 +294,7 @@ mjx-container[jax="SVG"][display="true"] {margin:0; text-align:center;}
   <li>At exact TB, induced reward equals true reward.</li>
   <li>One backward sample estimates the induced reward in ACE.</li>
   <li>Smaller threshold: more restrictive exploratory support; larger threshold: broader support.</li></ul></div>
-  <div class="cite"><span>Dall’Antonia et al. (2026) · Eq. (5) · Definition 3.1 · Remark 3.7</span><span>7 / 17</span></div></section>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · Eq. (5) · Definition 3.1 · §3</span><span>7 / 17</span></div></section>
 
 
 
@@ -304,7 +305,7 @@ mjx-container[jax="SVG"][display="true"] {margin:0; text-align:center;}
   <div class="content">
   <div class="eq">
   \[
-    Z^\nabla p_F^\nabla(\tau)=R(x)^\beta p_B^\nabla(\tau\mid x)\mathbb I[\tau\in\mathrm{UA}(\alpha,\mathfrak g)]
+    Z_\nabla p_F^\nabla(\tau)=R(x)^\beta p_B^\nabla(\tau\mid x)\mathbb I[\tau\in\mathrm{UA}(\alpha,\mathfrak g)]
   \]</div>
   <div class="eq">
   \[
@@ -313,8 +314,8 @@ mjx-container[jax="SVG"][display="true"] {margin:0; text-align:center;}
   <ul>
   <li>UA: ordinary TB with tempered reward.</li>
   <li>OA: zero exploratory flow.</li>
-  <li>Adding the OA indicator avoids a zero reward in the denominator.</li></ul></div>
-  <div class="cite"><span>Dall’Antonia et al. (2026) · Definitions 3.2–3.3 · Eq. (9)</span><span>8 / 17</span></div></section>
+  <li>The OA indicator allows zero exploratory flow without taking the logarithm of zero.</li></ul></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · Definitions 3.2–3.3 · Eqs. (8–9)</span><span>8 / 17</span></div></section>
 
 
 
@@ -439,9 +440,10 @@ mjx-container[jax="SVG"][display="true"] {margin:0; text-align:center;}
   <p>Both models collapsed on the same proper subset, TB satisfied on its trajectories, and threshold below one.</p>
   <div class="eq">
   \[
-    \mathbb E_{\tau\sim p_F^\nabla(\cdot;\phi_F)}[\nabla_{\phi_F}\mathcal L_\nabla(\phi;\tau,\alpha)]=-\log(2)\nabla_{\phi_F}p_\top^\nabla(\mathcal C^c;\phi_F)
+    \mathbb E_{\tau\sim p_F^\nabla(\cdot;\phi_F)}[\nabla_{\phi_F}\mathcal L_\nabla(\phi;\tau,\alpha)]=-\log(2)\nabla_{\phi_F}p_\top^\nabla(\mathrm C^c;\phi_F)
   \]</div>
   <h3>Joint equilibrium (Prop. 3.9)</h3>
+  <p>Assume both models minimize their respective losses given the other model.</p>
   <div class="eq">
   \[
     Z^\star=\sum_{x\in\mathcal X}R(x),\quad p_\top^\star(x)\propto R(x)
@@ -451,7 +453,7 @@ mjx-container[jax="SVG"][display="true"] {margin:0; text-align:center;}
     \begin{cases}Z_\nabla^\star=0,&amp;\alpha\leq1\\Z_\nabla^\star=\sum_{x\in\mathcal X}R(x)^\beta,\quad p_\top^{\nabla,\star}(x)\propto R(x)^\beta,&amp;\alpha&gt;1\end{cases}
   \]</div>
   <p class="take">Equilibrium characterization is not a convergence theorem.</p></div>
-  <div class="cite"><span>Dall’Antonia et al. (2026) · Propositions 3.5, 3.8–3.9</span><span>13 / 17</span></div></section>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · Propositions 3.8–3.9</span><span>13 / 17</span></div></section>
 
 
 
@@ -472,14 +474,14 @@ mjx-container[jax="SVG"][display="true"] {margin:0; text-align:center;}
   <h3>RQ2 — Convergence</h3>
   <div class="eq">
   \[
-    \mathrm{TV}(p_\top,\pi)=\frac12\sum_{x\in\mathcal X}|p_\top(x)-\pi(x)|
+    \mathrm{TV}(p_\top,\pi)=\frac12\sum_{x\in\mathcal X}|p_\top(x)-\pi(x)|,\quad \pi(x)\propto R(x)
   \]</div>
   <ul>
   <li>Rings, 8 Gaussians and grid world.</li>
   <li>Lower TV and improved log-normalizer estimation in reported comparisons.</li></ul>
   <figure><img alt="Original grid-world results" src="figures/grid-world-results.png"/><figcaption>Figure 6 · Grid-world results</figcaption></figure></div></div>
-  <p class="small">Baselines: blue ACE; red TB; purple AT; orange SA. Horizontal axis: sampled trajectories.</p></div>
-  <div class="cite"><span>Dall’Antonia et al. (2026) · §4 · Figs. 3–6, 8</span><span>14 / 17</span></div></section>
+  <p class="small">Methods: blue ACE; red TB; purple AT; orange SA. Horizontal axis: sampled trajectories.</p></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · §4 · Figs. 3–6</span><span>14 / 17</span></div></section>
 
 
 
@@ -493,7 +495,7 @@ mjx-container[jax="SVG"][display="true"] {margin:0; text-align:center;}
   <ul>
   <li>Up to ten amino acids: roughly ten trillion candidates.</li>
   <li>Reward oracle: Random Forest activity predictor.</li>
-  <li>Count unique sequences with at least 95% predicted activity.</li>
+  <li>Count unique sequences with predicted antimicrobial activity probability of at least 95%.</li>
   <li>Reported order-of-magnitude improvement; broader UMAP coverage in Fig. 7.</li></ul></div>
   <figure><a href="https://arxiv.org/html/2602.17827v1/figs/peptides_95pct/unique_peptides_curve.png" target="_blank"><img alt="Figure 8 · cumulative unique predicted-active peptides" src="figures/figure-8-peptides.png"/></a><figcaption>Figure 8 · cumulative unique predicted-active peptides · <a href="https://arxiv.org/html/2602.17827v1/figs/peptides_95pct/unique_peptides_curve.png" target="_blank">Original image</a></figcaption></figure></div>
   <p class="small">Predicted activity is not experimental validation. Original Figure 7: <a href="https://arxiv.org/pdf/2602.17827#page=10" target="_blank">paper p. 10</a>.</p></div>
