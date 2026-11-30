@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>ACE — revised template</title>
+
+<style>
+:root{
+  --paper:#fff;--ink:#111;--muted:#5d6470;--line:#d8dce2;
+  --blue:#1479c9;--pink:#d63a79;--orange:#ef8f21;--pale-blue:#eaf4fb;
+  --pale-pink:#fbeaf1;--pale-orange:#fff1df;--green:#1f8b63;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+body{font-size:clamp(15px,1.55vw,24px)}
+button,input{font:inherit}
+button{border:1px solid #9da5b0;background:#fff;color:#111;padding:.42em .78em;cursor:pointer;border-radius:2px}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);outline-offset:3px}
+#progress{position:fixed;z-index:40;left:0;top:0;height:5px;background:linear-gradient(90deg,var(--blue),var(--pink),var(--orange));transition:width .25s}
+.slide{display:none;position:absolute;inset:0;padding:5.3vh 6.3vw 10vh;background:#fff;overflow:auto}
+.slide.active{display:flex;flex-direction:column;animation:enter .18s ease-out}
+@keyframes enter{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:none}}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5vh;color:var(--muted);font-size:.63em;letter-spacing:.06em;text-transform:uppercase}
+.section{color:var(--blue);font-weight:700}
+.time{font-variant-numeric:tabular-nums;color:#111}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,6.2vw,88px);line-height:1.02;letter-spacing:-.045em;font-weight:500;margin-bottom:.24em}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4.1vw,59px);line-height:1.06;letter-spacing:-.028em;font-weight:500;margin-bottom:.48em}
+h3{font-size:1em;margin-bottom:.45em}
+p,li{line-height:1.38}
+.lede{font-family:Georgia,"Times New Roman",serif;font-size:1.22em;line-height:1.34;max-width:46em}
+.muted{color:var(--muted)}
+.blue{color:var(--blue)}.pink{color:var(--pink)}.orange{color:var(--orange)}
+.tiny{font-size:.62em;line-height:1.35}.small{font-size:.78em}.large{font-size:1.2em}
+.label{font-size:.58em;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--muted)}
+.toy{display:inline-block;color:var(--orange);border-bottom:2px solid var(--orange);font-size:.59em;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding-bottom:.12em}
+.reported{display:inline-block;color:var(--blue);border-bottom:2px solid var(--blue);font-size:.59em;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding-bottom:.12em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3.5vw;align-items:center;min-height:0;flex:1}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2vw;align-items:start}
+.split35{grid-template-columns:.72fr 1.28fr}.split60{grid-template-columns:1.2fr .8fr}
+.flat{border-top:3px solid var(--ink);padding-top:1em}
+.equation{font-family:Georgia,"Times New Roman",serif;font-size:1.13em;line-height:1.55;text-align:center;padding:.7em 1em;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:.6em 0}
+.equation.compact{font-size:.95em;padding:.48em .7em}
+.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.08;margin:0 .12em}.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .18em .12em}.frac>span:last-child{padding:.12em .18em 0}
+.sequence{display:flex;align-items:stretch;gap:0;margin:1.3em 0}
+.sequence>div{flex:1;padding:1em;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);position:relative}
+.sequence>div+div{border-left:1px solid var(--line)}
+.sequence strong{display:block;color:var(--blue);font-size:1.18em;margin-bottom:.3em}
+.bullets{margin:.3em 0 0;padding-left:1.15em}.bullets li{margin:.52em 0;padding-left:.25em}.bullets li::marker{color:var(--pink)}
+.checklist{list-style:none;padding:0;margin:.4em 0}.checklist li{padding:.45em 0 .45em 1.55em;border-bottom:1px solid var(--line);position:relative}.checklist li:before{content:"";width:.72em;height:.72em;background:var(--blue);position:absolute;left:0;top:.75em}.checklist li.warn:before{background:var(--orange)}
+.paperfig{width:100%;max-height:58vh;object-fit:contain;background:#fff}
+.paperfig.tight{max-height:46vh}
+.caption{font-size:.58em;color:var(--muted);line-height:1.25;margin-top:.5em}
+table{border-collapse:collapse;width:100%;font-size:.72em;line-height:1.3}
+th,td{text-align:left;vertical-align:top;padding:.7em .8em;border-bottom:1px solid #cfd4db}
+th{border-top:2px solid #111;border-bottom:2px solid #111;font-weight:700}
+td:first-child{font-weight:700;width:17%}
+.method-at{color:var(--pink)}.method-sa{color:var(--orange)}.method-ace{color:var(--blue)}
+.metric{font-family:Georgia,"Times New Roman",serif;font-size:2.2em;line-height:1;margin:.1em 0;color:var(--blue)}
+.callout{border-left:6px solid var(--blue);padding:.6em 0 .6em 1em;font-family:Georgia,"Times New Roman",serif;font-size:1.12em;line-height:1.32}
+.callout.orangebar{border-color:var(--orange)}
+.state-row{display:grid;grid-template-columns:1.1fr .7fr .7fr .8fr 1fr;gap:.35em;align-items:center;padding:.46em .3em;border-bottom:1px solid var(--line);font-size:.72em}
+.state-row.header{border-top:2px solid #111;border-bottom:2px solid #111;font-weight:700;color:var(--muted)}
+.state-chip{font-weight:700}.oa{color:var(--pink);font-weight:700}.ua{color:var(--blue);font-weight:700}
+.mass-track{height:.65em;background:#edf0f4}.mass-bar{height:100%;background:var(--blue);transition:width .2s}
+.control{padding:.65em 0}.control label{display:flex;justify-content:space-between;align-items:baseline;font-size:.76em;font-weight:700}.control input{width:100%;accent-color:var(--blue)}
+.numberline{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;margin:1em 0;background:var(--line);border:1px solid var(--line)}
+.numberline span{background:#fff;padding:.8em .25em;text-align:center;font-size:.72em}.numberline span.hot{background:var(--pale-blue);color:var(--blue);font-weight:700}
+.canvas-wrap{position:relative;border:1px solid #9fa6ae;background:#fff;min-height:40vh}
+canvas{display:block;width:100%;height:100%;min-height:40vh}
+.canvas-label{position:absolute;left:.7em;bottom:.55em;background:rgba(255,255,255,.9);padding:.25em .5em;font-size:.55em;color:var(--muted)}
+.demo-actions{display:flex;gap:.6em;flex-wrap:wrap;margin-top:.75em}
+.demo-status{font-size:.72em;color:var(--muted);min-height:2.5em;margin-top:.55em}
+.path-box{border-top:2px solid #111;border-bottom:2px solid #111;padding:1em 0;margin:.8em 0}
+.path-digits{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;color:var(--pink);font-size:.86em;line-height:1.6}
+.mini-bars{display:grid;gap:.55em}.mini-row{display:grid;grid-template-columns:4em 1fr 3.4em;gap:.55em;align-items:center;font-size:.7em}.mini-track{height:1.1em;background:#edf0f4}.mini-fill{height:100%;background:var(--blue);transition:width .2s}.mini-fill.pinkfill{background:var(--pink)}.mini-fill.orangefill{background:var(--orange)}
+.two-loss{display:grid;grid-template-columns:1fr 1fr;gap:1em}.losscard{padding:.9em;border-top:4px solid var(--blue);background:linear-gradient(#fff,var(--pale-blue))}.losscard.oa-card{border-color:var(--pink);background:linear-gradient(#fff,var(--pale-pink))}
+.algorithm-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:3vw;align-items:center;min-height:0;flex:1}.algorithm-layout img{max-height:68vh;width:100%;object-fit:contain}
+.rule{height:4px;background:linear-gradient(90deg,var(--blue) 0 34%,var(--pink) 34% 67%,var(--orange) 67%)}
+.rq{display:grid;grid-template-columns:auto 1fr;gap:.8em;margin:.75em 0;align-items:start}.rq b{font-family:Georgia,serif;font-size:1.6em;color:var(--blue);font-weight:500}
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4em;align-items:center}.results-grid img{width:100%;max-height:47vh;object-fit:contain}
+.amp-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:1.4em;align-items:center}.umaps{display:grid;grid-template-columns:repeat(4,1fr);gap:.35em}.umaps figure{margin:0}.umaps img{width:100%;height:27vh;object-fit:cover;object-position:center}.umaps figcaption{text-align:center;font-size:.48em;margin-top:.3em}
+.amp-slide h2{font-size:clamp(30px,3.65vw,54px);margin-bottom:.34em}.amp-slide .amp-grid{gap:1em}.amp-slide .umaps img{height:25vh}.amp-slide .rq{margin:.5em 0}.amp-slide .tiny{margin-bottom:0}
+.notes{display:none}
+#notesPanel{display:none;position:fixed;z-index:60;left:4vw;right:4vw;bottom:8.2vh;max-height:38vh;overflow:auto;background:#fffef8;border:2px solid #111;box-shadow:0 8px 40px rgba(0,0,0,.18);padding:1em 1.25em;font-size:clamp(14px,1.15vw,18px);line-height:1.45}
+body.show-notes #notesPanel{display:block}
+#notesPanel .notehead{display:flex;justify-content:space-between;gap:2em;border-bottom:1px solid #aaa;margin-bottom:.6em;padding-bottom:.35em;font-weight:700}
+nav{position:fixed;z-index:50;left:0;right:0;bottom:0;height:7.2vh;min-height:54px;border-top:1px solid #cfd4db;background:rgba(255,255,255,.97);display:flex;align-items:center;gap:.7em;padding:0 3vw}
+nav button{font-size:.63em}.spacer{flex:1}#counter,#clock{font-size:.68em;font-variant-numeric:tabular-nums;color:var(--muted)}
+.cite{font-size:.52em;color:var(--muted);margin-top:auto;padding-top:.7em}
+.title-mark{display:flex;gap:.35em;margin-bottom:1.3em}.title-mark i{width:3.4em;height:.5em}.title-mark i:nth-child(1){background:var(--blue)}.title-mark i:nth-child(2){background:var(--pink)}.title-mark i:nth-child(3){background:var(--orange)}
+@media(max-width:760px){.grid2,.grid3,.split35,.split60,.algorithm-layout,.results-grid,.amp-grid{grid-template-columns:1fr}.slide{padding:4vh 5vw 12vh}.paperfig{max-height:35vh}.umaps img{height:16vh}.sequence{display:block}.sequence>div+div{border-left:0}.topline{margin-bottom:1vh}}
+@media print{html,body{overflow:visible}.slide{display:flex!important;position:relative;page-break-after:always;width:13.333in;height:7.5in;padding:.55in .7in}.slide.active{animation:none}nav,#progress,#notesPanel{display:none!important}}
+.slide{font-family:"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif}
+h1,h2,.lede,.callout{font-family:"Iowan Old Style",Palatino,Georgia,serif}
+h2{font-size:clamp(30px,3.6vw,56px)}
+.equation{border:0;padding:.26em 0;margin:.45em 0}
+.equation.compact{padding:.26em 0}
+.equation .katex-display{margin:.4em 0}
+.equation .katex{font-size:1.04em}
+.caption{font-size:.68em}
+.motivation-figure{margin:0;min-width:0}
+#modeCanvas{width:100%;height:auto;min-height:0;aspect-ratio:900 / 460}
+.legend{display:flex;gap:.5em 1.2em;flex-wrap:wrap;padding-left:1em;font-size:.67em}
+.legend span::before{content:"";display:inline-block;width:.65em;height:.65em;margin-right:.45em;background:var(--swatch);border-radius:50%}
+.motivation-figure figcaption{padding-left:1.48em}
+.demo-actions button{font-size:.78em}
+.amp-slide .paperfig.tight{max-height:43vh}
+.theory-points{align-items:start;align-content:center}
+.theory-points h3{font-size:1.03em}
+.theory-points li{margin:.55em 0}
+.html,body{background:#e9edf1;overflow:hidden}body{font-size:22px}#stage{position:absolute;left:50%;top:calc((100% - 56px)/2);width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;box-shadow:0 1px 8px #0002;background:white}.slide{inset:0;padding:38px 80px 33px;overflow:hidden;animation:none!important}.topline{margin-bottom:18px;font-size:14px}.slide h2{font-size:47px;margin:0 0 25px;line-height:1.06}.slide .content{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:13px;transform-origin:top left}.slide .content>ul{margin:0}.slide .content p{margin:.25em 0}.slide .content li{margin:.48em 0;line-height:1.36}.slide .content ul{padding-left:1.25em}.slide .content li::marker{color:var(--pink)}.slide h3{font-size:1.03em;color:var(--blue);margin:.2em 0 .4em}.slide .split{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center;min-height:0}.slide .split>div{min-width:0}.eq{margin:5px 0;text-align:center;padding:8px 4px;line-height:1.25}.eq svg{max-width:100%;height:auto;max-height:120px;display:inline-block}.eq mjx-container{display:block;max-width:100%}.content svg:not(mjx-container svg){width:100%;height:auto;max-height:260px}.content figure{margin:6px 0;text-align:center}.content figure img{display:block;max-width:100%;width:auto;max-height:270px;margin:auto;object-fit:contain}.content figcaption,.content .small{font-size:.66em;color:var(--muted);line-height:1.3}.content .take{font-family:Georgia,serif;font-size:1.08em;color:var(--blue);border-left:4px solid var(--blue);padding:8px 0 8px 15px;margin:6px 0}.content table{font-size:.85em}.content th,.content td{padding:.6em .7em}.content .algorithm{font-size:.79em}.content .algorithm .eq{padding:2px;margin:1px 0}.content .algorithm .eq svg{max-height:64px}.content .algorithm b{color:var(--blue)}.cite{display:flex;justify-content:space-between;font-size:12px;padding-top:12px;margin-top:8px;border-top:1px solid var(--line);flex-shrink:0}.cover{text-align:left;padding:0}.cover h2{font-size:59px;max-width:950px;margin-bottom:34px}.cover p{font-size:21px;margin:18px 0!important}.cover p.blue{font-size:28px;color:var(--blue)}.cover-slide h2.slide-title{font-size:76px;letter-spacing:-.045em;margin-top:35px;margin-bottom:12px}.title-mark{margin-bottom:10px}.cover-slide .content{justify-content:flex-start}.cover-slide .cite{margin-top:auto}.content button{font-size:16px}nav{height:56px;min-height:56px;background:white;padding:0 28px}nav button{font-size:14px}nav a{font-size:14px;color:var(--blue);text-decoration:none}#counter{font-size:14px}#progress{height:4px}.slide[data-layout="2"] .content .split{align-items:center}.slide[data-layout="5"] .content figure img{max-height:250px}.slide[data-layout="7"] .eq svg{max-height:145px}.slide[data-layout="11"] .algorithm-layout{grid-template-columns:1fr 1fr;gap:30px;flex:none;align-items:center}.slide[data-layout="11"] .algorithm-layout img{max-height:395px}.slide[data-layout="11"] .algorithm-layout .caption{font-size:.65em}.slide[data-layout="11"] .algorithm-layout figure{margin:0}.slide[data-layout="11"] .algorithm-layout .algorithm .eq svg{max-height:47px}.slide[data-layout="11"] .algorithm-layout .algorithm{font-size:.74em}.slide[data-layout="12"] .content{gap:5px}.slide[data-layout="12"] .eq{padding:3px}.slide[data-layout="12"] .eq svg{max-height:95px}.slide[data-layout="12"] .content p{font-size:.88em}.slide[data-layout="13"] .content figure img{max-height:165px}.slide[data-layout="14"] .content{justify-content:flex-start;gap:12px}.slide[data-layout="14"] .split{align-items:start;min-height:auto;flex-shrink:0;gap:30px}.slide[data-layout="14"] .content figure img{max-height:220px;max-width:100%;object-fit:contain}.slide[data-layout="14"] figcaption{font-size:14px;line-height:1.3;margin-top:8px}.slide[data-layout="14"] .content li{font-size:18px;margin:6px 0}.slide[data-layout="14"] .content>.small{font-size:13px;margin:0;flex-shrink:0}.slide[data-layout="15"] .split{align-items:start}.slide[data-layout="15"] .content{gap:25px}.slide[data-layout="15"] .content li{font-size:.94em}@media print{html,body{overflow:visible;background:white}#stage{position:static;transform:none;width:1280px;height:auto;box-shadow:none}.slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always}nav,#progress{display:none}}
+.mode-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.mode-tabs button{padding:7px 10px;border:1px solid #d5dce3;background:white;color:#555;border-radius:3px;font-size:13px!important}.mode-tabs button.selected{background:#eaf2fa;color:var(--blue);border-color:var(--blue)}.motdemo svg{max-height:300px!important}.modelegend{display:flex;gap:18px;justify-content:center;font-size:14px}.relatedplots{display:grid;grid-template-columns:1fr 1fr;gap:28px}.relatedplots>div{border-top:2px solid #d5dce3;padding:8px 12px 0}.relatedplots strong{font-size:18px}.relatedplots svg{display:block;max-height:115px!important}.slide[data-layout="4"] .content{gap:5px}.slide[data-layout="4"] .content li{margin:.2em 0;font-size:.86em}.slide[data-layout="4"] .content td,.slide[data-layout="4"] .content th{padding:.38em .6em}.slide[data-layout="5"] .content{gap:4px}.slide[data-layout="5"] .content li{margin:.2em 0;font-size:.91em}.aceconcept{width:75%;margin:auto;text-align:center}.aceconcept svg{max-height:175px!important}.slide[data-layout="5"] .content figure img{max-height:120px!important}.cover p{margin:12px 0!important}
+.eq mjx-container[jax="SVG"][display="true"]{margin:0!important;line-height:0;display:block;text-align:center;max-width:100%;overflow:visible}
+.eq mjx-container svg{max-width:100%;height:auto;vertical-align:middle!important}
+.slide[data-index="12"] .content{gap:8px;justify-content:center}
+.slide[data-index="12"] .algorithm-layout{grid-template-columns:1.08fr .92fr;gap:28px;flex:none;align-items:center}
+.slide[data-index="12"] .algorithm{font-size:17px;min-width:0;line-height:1.3}
+.slide[data-index="12"] .algorithm b{display:block;margin:5px 0 2px}
+.slide[data-index="12"] .algorithm .eq{padding:4px 0;margin:3px 0}
+.slide[data-index="12"] .algorithm .eq svg{max-height:66px}
+.slide[data-index="12"] .algorithm-layout img{max-height:360px}
+.slide[data-index="13"] .content{gap:8px;justify-content:center}
+.slide[data-index="13"] .content h3{margin:4px 0 0}
+.slide[data-index="13"] .content p{margin:0;font-size:19px}
+.slide[data-index="13"] .eq{font-size:19px;padding:5px 0;margin:3px 0}
+.slide[data-index="13"] .eq svg{max-height:105px}
+.slide[data-index="13"] .take{padding:8px 0 8px 15px;margin-top:8px}
+</style>
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]},
+  svg: {fontCache: 'none'},
+  options: {enableMenu: false},
+  startup: {
+    pageReady: () => MathJax.startup.defaultPageReady().then(() => {
+      if (typeof fit === 'function') fit();
+    })
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+mjx-container[jax="SVG"][display="true"] {margin:0; text-align:center;}
+</style>
+</head><body><div id="progress"></div><div id="stage">
+
+
+
+<section class="slide active cover-slide" data-layout="1" data-index="1">
+  <div class="topline"><span class="section">01 · Title</span><span>Avoid What You Know</span></div>
+  <div class="title-mark"><i></i><i></i><i></i></div>
+  <h2 class="slide-title">Avoid What You Know</h2>
+  <div class="content">
+  <div class="cover">
+  <h2>Divergent Trajectory Balance for GFlowNets</h2>
+  <p>Pedro Dall’Antonia · Tiago da Silva · Daniel Csillag · Salem Lahlou · Diego Mesquita</p>
+  <p class="blue">Adaptive Complementary Exploration (ACE)</p>
+  <p style="margin-top:24px!important"><strong>Presenter:</strong> Ailin Rasteh<br/><strong>Course Instructor:</strong> Alex Hernandez Garcia</p>
+  <p>GFlowNets paper presentation · November 2026</p></div></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · Title · arXiv:2602.17827v1</span><span>1 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="2" data-index="2">
+  <div class="topline"><span class="section">02 · Outline</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">Outline</h2>
+  <div class="content">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px 70px;padding-top:24px">
+  <div style="border-top:2px solid var(--orange);padding-top:12px">
+  <h3 style="color:var(--orange)">01   Motivation and related work</h3>
+  <p>Exploration failures · ε-greedy · AT and SA</p></div>
+  <div style="border-top:2px solid var(--blue);padding-top:12px">
+  <h3 style="color:var(--blue)">02   Adaptive Complementary Exploration</h3>
+  <p>Induced rewards · OA and UA · DTB</p></div>
+  <div style="border-top:2px solid var(--blue);padding-top:12px">
+  <h3 style="color:var(--blue)">03   Joint training</h3>
+  <p>Adaptive weighting · Algorithm 1</p></div>
+  <div style="border-top:2px solid var(--pink);padding-top:12px">
+  <h3 style="color:var(--pink)">04   Theoretical properties</h3>
+  <p>Mode-collapse escape direction · Equilibrium</p></div>
+  <div style="border-top:2px solid var(--orange);padding-top:12px">
+  <h3 style="color:var(--orange)">05   Experiments</h3>
+  <p>Distribution fitting · Discovery efficiency</p></div>
+  <div style="border-top:2px solid var(--ink);padding-top:12px">
+  <h3>06   Discussion</h3>
+  <p>Strengths · Limitations · Future directions</p></div></div></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026)</span><span>2 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="3" data-index="3">
+  <div class="topline"><span class="section">03 · Motivation</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">The exploration problem</h2>
+  <div class="content">
+  <div class="split">
+  <div>
+  <ul>
+  <li>TB gives the correct target at its ideal solution.</li>
+  <li>Training uses sampled trajectories, not an exhaustive state graph.</li>
+  <li>Concentration on a discovered mode can starve other modes of training samples.</li></ul>
+  <div class="eq">
+  \[
+    \min_{Z,p_F,p_B}\mathbb E_{\tau\sim p_E}\left[\left(\log\frac{Zp_F(\tau)}{p_B(\tau\mid x)R(x)}\right)^2\right]
+  \]</div></div>
+  <div class="motdemo">
+  <div class="mode-tabs"><button onclick="setMode(0)">Target</button><button onclick="setMode(1)">Early training</button><button onclick="setMode(2)">Later training</button><button onclick="setMode(3)">Ideal</button></div>
+  <svg aria-label="Conceptual training stages" role="img" viewbox="0 0 530 300"><path d="M45 20 V245 H515" fill="none" stroke="#666"></path><path d="M45 85 H515 M45 165 H515" fill="none" stroke="#e7e7e7"></path><path fill="none" id="targetcurve" stroke="var(--orange)" stroke-dasharray="7 5" stroke-width="2.5"></path><path fill="none" id="learncurve" stroke="var(--blue)" stroke-width="3"></path><g id="sampledots"></g><text font-size="13" text-anchor="middle" x="280" y="293">Terminal state space</text><text font-size="12" text-anchor="middle" transform="translate(15 135) rotate(-90)">Density</text></svg>
+  <div class="modelegend"><span style="color:var(--orange)">– – Target distribution</span><span style="color:var(--blue)">━━ Canonical GFlowNet</span></div>
+  <p class="small" id="modecaption"></p>
+  <p class="small">Conceptual illustration, not an actual training run.</p></div></div></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · §1, §2.2 · Fig. 2 · Eq. (3)</span><span>3 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="4" data-index="4">
+  <div class="topline"><span class="section">04 · Motivation</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">Why uniform exploration is not enough</h2>
+  <div class="content">
+  <div class="eq">
+  \[
+    p_E(s,\cdot)=(1-\epsilon)p_F(s,\cdot)+\epsilon p_U(s,\cdot)
+  \]</div>
+  <ul>
+  <li>Uniform actions provide full support, but may assign negligible mass to distant modes.</li>
+  <li>Illustrative binary task: each required action is nearly impossible under the learned policy.</li></ul>
+  <div class="eq">
+  \[
+    p_E(\tau)\approx(\epsilon/2)^L,\qquad \epsilon=0.1,\ L=10\Rightarrow p_E(\tau)\approx9.8\times10^{-14}
+  \]</div>
+  <p class="take">Full support does not imply efficient discovery.</p></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · §2.2</span><span>4 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="5" data-index="5">
+  <div class="topline"><span class="section">05 · Related work</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">Prior learned exploration</h2>
+  <div class="content">
+  <div class="relatedplots">
+  <div><strong>Adaptive Teacher (AT)</strong>
+  <svg viewbox="0 0 400 125"><path d="M35 8 V95 H385" fill="none" stroke="#888"></path><path d="M40 18 Q125 95 210 95 Q295 95 380 5" fill="none" stroke="var(--blue)" stroke-width="3"></path><path d="M210 8 V95" stroke="#aaa" stroke-dasharray="5 4"></path><text font-size="13" text-anchor="middle" x="100" y="115">Excess flow</text><text font-size="13" text-anchor="middle" x="305" y="115">Missing flow</text></svg></div>
+  <div><strong>Sibling Augmented (SA)</strong>
+  <svg viewbox="0 0 400 125"><path d="M35 8 V95 H385" fill="none" stroke="#888"></path><path d="M40 12 C140 80 230 94 380 95" fill="none" stroke="var(--pink)" stroke-width="3"></path><text font-size="13" text-anchor="middle" x="210" y="115">Training visits</text></svg></div></div>
+  <div class="small" style="text-align:center">Conceptual sketches: TB-error incentive (left); RND novelty incentive (right).</div>
+  <table>
+  <tr><th></th><th>Adaptive Teacher</th><th>Sibling Augmented</th><th>ACE</th></tr>
+  <tr><td>Signal</td><td>TB residual</td><td>RND prediction error</td><td>Reward allocation</td></tr>
+  <tr><td>Target</td><td>Learning difficulty + reward</td><td>Novelty + reward</td><td>Under-allocated, valuable states</td></tr>
+  <tr><td>Explicit zero flow on OA</td><td>No</td><td>No</td><td>Yes, at DTB optimum</td></tr></table>
+  <ul>
+  <li>AT can reward large residuals even when flow is excessive.</li>
+  <li>SA measures familiarity indirectly; novelty need not imply insufficient allocation.</li>
+  <li>Novelty of ACE: a balance condition for a complementary distribution.</li></ul></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · §2.2 · Eqs. (6–7) · Prop. 3.4</span><span>5 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="6" data-index="6">
+  <div class="topline"><span class="section">06 · Method overview</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">ACE: Adaptive Complementary Exploration</h2>
+  <div class="content">
+  <ul>
+    <br><br>
+  <li><span class="blue">Canonical GFlowNet:</span> learns the original reward-proportional distribution.</li>
+  <li><span class="pink">Exploration GFlowNet:</span> targets high-reward states with insufficient canonical flow.</li>
+  <li>The canonical model trains on trajectories from both policies.</li></ul>
+  <div class="aceconcept">
+  <script src="diagrams/complementary-flow.js"></script>
+  <div class="small">Idealized flow illustration, α ≤ 1; zero explorer flow is not a probability distribution.</div></div>
+  <figure><a href="https://arxiv.org/html/2602.17827v1/exploration_diagram_hypergrids.png" target="_blank"><img alt="Figure 1 · Dall’Antonia et al., 2026" src="figures/figure-1-exploration.png"/></a><figcaption>Figure 1 · Dall’Antonia et al., 2026 · <a href="https://arxiv.org/html/2602.17827v1/exploration_diagram_hypergrids.png" target="_blank">Original image</a></figcaption></figure></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · §1, §3 · Fig. 1</span><span>6 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="7" data-index="7">
+  <div class="topline"><span class="section">07 · Explorer</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">Induced reward and allocation</h2>
+  <div class="content">
+  <div class="eq">
+  \[
+    \hat R_\theta(x)=Z_\theta p_\top(x)=\mathbb E_{\tau\sim p_B(\cdot\mid x)}\left[Z_\theta\frac{p_F(\tau;\theta)}{p_B(\tau\mid x;\theta)}\right]
+  \]</div>
+  <div class="eq">
+  \[
+    \mathrm{OA}(\alpha,\mathfrak g)=\{x\in\mathcal X:\hat R_{\mathfrak g}(x)\geq\alpha R(x)\},\quad \mathrm{UA}(\alpha,\mathfrak g)=\mathcal X\setminus\mathrm{OA}(\alpha,\mathfrak g)
+  \]</div>
+  <ul>
+  <li>At exact TB, induced reward equals true reward.</li>
+  <li>One backward sample estimates the induced reward in ACE.</li>
+  <li>Smaller threshold: more restrictive exploratory support; larger threshold: broader support.</li></ul></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · Eq. (5) · Definition 3.1 · Remark 3.7</span><span>7 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="8" data-index="8">
+  <div class="topline"><span class="section">08 · Explorer</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">Divergent Trajectory Balance</h2>
+  <div class="content">
+  <div class="eq">
+  \[
+    Z^\nabla p_F^\nabla(\tau)=R(x)^\beta p_B^\nabla(\tau\mid x)\mathbb I[\tau\in\mathrm{UA}(\alpha,\mathfrak g)]
+  \]</div>
+  <div class="eq">
+  \[
+    \mathcal L_\nabla(\mathfrak g_\nabla;\tau,\alpha)=\left(\log\left[\frac{Z_\phi^\nabla p_F^\nabla(\tau;\phi)}{R(x)^\beta p_B^\nabla(\tau;\phi)}+\mathbb I[\tau\in\mathrm{OA}(\alpha)]\right]\right)^2
+  \]</div>
+  <ul>
+  <li>UA: ordinary TB with tempered reward.</li>
+  <li>OA: zero exploratory flow.</li>
+  <li>Adding the OA indicator avoids a zero reward in the denominator.</li></ul></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · Definitions 3.2–3.3 · Eq. (9)</span><span>8 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="9" data-index="9">
+  <div class="topline"><span class="section">09 · Explorer</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">One loss, two minima</h2>
+  <div class="content">
+  <div style="display:grid;grid-template-columns:1fr 2.5fr;gap:20px;align-items:center">
+  <div class="eq">
+  \[
+    q=\frac{Z_\phi^\nabla p_F^\nabla(\tau;\phi)}{R(x)^\beta p_B^\nabla(\tau;\phi)}
+  \]</div>
+  <div class="eq">
+  \[
+    \mathcal L_\nabla(\mathfrak g_\nabla;\tau,\alpha)=\left(\log\left[\frac{Z_\phi^\nabla p_F^\nabla(\tau;\phi)}{R(x)^\beta p_B^\nabla(\tau;\phi)}+\mathbb I[\tau\in\mathrm{OA}(\alpha)]\right]\right)^2
+  \]</div>
+  </div>
+  <div class="split">
+  <div>
+  <div class="eq">
+  \[
+    \displaystyle \mathrm{UA}:\quad(\log q)^2,\quad q^*=1
+  \]</div>
+  <div class="eq">
+  \[
+    \displaystyle \mathrm{OA}:\quad(\log(1+q))^2,\quad q^*=0
+  \]</div>
+  <ul>
+  <li>Zero loss in both cases at the corresponding optimum.</li></ul></div>
+  <div>
+  <script src="diagrams/dtb-loss-curves.js"></script>
+  <p class="small">Analytic curves derived from Eq. (9); not experimental data.</p></div></div></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · Eq. (9) · Prop. 3.4</span><span>9 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="10" data-index="10">
+  <div class="topline"><span class="section">10 · Explorer</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">What the explorer learns</h2>
+  <div class="content">
+  <div class="eq">
+  \[
+    p_\top^\nabla(x)\propto R(x)^\beta\mathbb I[x\in\mathrm{UA}(\alpha)],\quad Z_\nabla=\sum_{x\in\mathrm{UA}(\alpha)}R(x)^\beta
+  \]</div>
+  <ul>
+  <li>Assumption: zero DTB loss for every trajectory and nonempty UA.</li>
+  <li>Threshold controls eligibility; exponent controls reward preference within UA.</li>
+  <li>No separate curiosity reward or continuous under-allocation bonus.</li></ul>
+  <table>
+  <tr><th>Parameter</th><th>Smaller</th><th>Larger</th></tr>
+  <tr><td>
+  \(\alpha\)</td><td>Restricts eligible states</td><td>Expands eligible states</td></tr>
+  <tr><td>
+  \(\beta\)</td><td>Flatter reward preference</td><td>Sharper reward preference</td></tr></table></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · Proposition 3.4 · Definition 3.2</span><span>10 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="11" data-index="11">
+  <div class="topline"><span class="section">11 · Canonical model</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">Learning the canonical GFlowNet</h2>
+  <div class="content">
+  <div class="eq">
+  \[
+    w=\frac{Z}{Z_\nabla+Z}
+  \]</div>
+  <div class="eq">
+  \[
+    \begin{aligned}\mathcal L_{\mathrm{CAN}}(\mathfrak g;\mathfrak g_\nabla)&amp;=\mathrm{sg}(w)\mathbb E_{\tau\sim p_F}[\mathcal L_{\mathrm{TB}}(\mathfrak g;\tau,R)]\\&amp;+\mathrm{sg}(1-w)\mathbb E_{\tau\sim p_F^{\epsilon,\nabla}}[\mathcal L_{\mathrm{TB}}(\mathfrak g;\tau,R)]\end{aligned}
+  \]</div>
+  <ul>
+  <li>Both batches use ordinary TB and the original reward.</li>
+  <li>Learned normalizers serve as proxies for reward mass.</li>
+  <li>At the ideal equilibrium with threshold at most one, exploratory weight vanishes.</li>
+  <li>Stop-gradient prevents direct optimization of the mixture weight.</li></ul></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · Definition 3.6 · Eq. (12)</span><span>11 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="12" data-index="12">
+  <div class="topline"><span class="section">12 · Joint training</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">Algorithm 1 — joint training</h2>
+  <div class="content">
+  <div class="algorithm-layout">
+  <div class="algorithm"><b>1. Sampling</b>
+  <div class="eq">
+  \[
+    \begin{aligned}\mathcal B&\leftarrow\{\tau\sim p_F(\cdot;\theta)\}\\\mathcal B_\nabla&\leftarrow\{\tau\sim p_F^{\epsilon,\nabla}(\cdot;\phi)\}\end{aligned}
+  \]</div><b>2. Exploitation update</b>
+  <div class="eq">
+  \[
+    w\leftarrow\mathrm{sg}\left(\frac{Z_\theta}{Z_\theta+Z_\phi^\nabla}\right)
+  \]</div>
+  <div class="eq">
+  \[
+    \begin{aligned}\mathcal L_1&\leftarrow\frac{1}{|\mathcal B|}\sum_{\tau\in\mathcal B}\mathcal L_{\mathrm{TB}}(\theta;\tau)\\\mathcal L_2&\leftarrow\frac{1}{|\mathcal B_\nabla|}\sum_{\tau\in\mathcal B_\nabla}\mathcal L_{\mathrm{TB}}(\theta;\tau)\end{aligned}
+  \]</div>
+  <div class="eq">
+  \[
+    \mathcal L\leftarrow w\mathcal L_1+(1-w)\mathcal L_2\quad\text{; update }\theta
+  \]</div><b>3. Exploration update</b>
+  <div class="eq">
+  \[
+    \mathcal L_{\mathrm{exp}}\leftarrow\frac{1}{|\mathcal B_\nabla|}\sum_{\tau\in\mathcal B_\nabla}\mathcal L_\nabla(\phi;\tau,\alpha)\quad\text{; update }\phi
+  \]</div></div>
+  <figure><img alt="Original Algorithm 1" src="figures/algorithm-1.png"/><figcaption class="caption">Original Algorithm 1 from the supplied template</figcaption></figure></div>
+  <p class="small">Typeset transcription of the three phases; explorer superscript on the weight made explicit.</p></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · Algorithm 1 · p. 6 · Remark 3.7</span><span>12 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="13" data-index="13">
+  <div class="topline"><span class="section">13 · Theory</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">Theory: escape direction and equilibrium</h2>
+  <div class="content">
+  <h3>Mode collapse (Prop. 3.8)</h3>
+  <p>Both models collapsed on the same proper subset, TB satisfied on its trajectories, and threshold below one.</p>
+  <div class="eq">
+  \[
+    \mathbb E_{\tau\sim p_F^\nabla(\cdot;\phi_F)}[\nabla_{\phi_F}\mathcal L_\nabla(\phi;\tau,\alpha)]=-\log(2)\nabla_{\phi_F}p_\top^\nabla(\mathcal C^c;\phi_F)
+  \]</div>
+  <h3>Joint equilibrium (Prop. 3.9)</h3>
+  <div class="eq">
+  \[
+    Z^\star=\sum_{x\in\mathcal X}R(x),\quad p_\top^\star(x)\propto R(x)
+  \]</div>
+  <div class="eq">
+  \[
+    \begin{cases}Z_\nabla^\star=0,&amp;\alpha\leq1\\Z_\nabla^\star=\sum_{x\in\mathcal X}R(x)^\beta,\quad p_\top^{\nabla,\star}(x)\propto R(x)^\beta,&amp;\alpha&gt;1\end{cases}
+  \]</div>
+  <p class="take">Equilibrium characterization is not a convergence theorem.</p></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · Propositions 3.5, 3.8–3.9</span><span>13 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="14" data-index="14">
+  <div class="topline"><span class="section">14 · Experiments</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">Experiments: two research questions</h2>
+  <div class="content">
+  <div class="split">
+  <div>
+  <h3>RQ1 — Discovery</h3>
+  <ul>
+  <li>Top-200 mean reward of distinct objects.</li>
+  <li>Bit sequences, sequence design, bag generation and knapsack.</li>
+  <li>ACE discovers high-value objects faster in reported benchmarks.</li></ul>
+  <figure><a href="https://arxiv.org/html/2602.17827v1/exploration_curve_bits_sequences.png" target="_blank"><img alt="Figure 3(b) · Bit sequences" src="figures/figure-3b-bit-sequences.png"/></a><figcaption>Figure 3(b) · Bit sequences · <a href="https://arxiv.org/html/2602.17827v1/exploration_curve_bits_sequences.png" target="_blank">Original image</a></figcaption></figure></div>
+  <div>
+  <h3>RQ2 — Convergence</h3>
+  <div class="eq">
+  \[
+    \mathrm{TV}(p_\top,\pi)=\frac12\sum_{x\in\mathcal X}|p_\top(x)-\pi(x)|
+  \]</div>
+  <ul>
+  <li>Rings, 8 Gaussians and grid world.</li>
+  <li>Lower TV and improved log-normalizer estimation in reported comparisons.</li></ul>
+  <figure><img alt="Original grid-world results" src="figures/grid-world-results.png"/><figcaption>Figure 6 · Grid-world results</figcaption></figure></div></div>
+  <p class="small">Baselines: blue ACE; red TB; purple AT; orange SA. Horizontal axis: sampled trajectories.</p></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · §4 · Figs. 3–6, 8</span><span>14 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="15" data-index="15">
+  <div class="topline"><span class="section">15 · Experiments</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">Application: antimicrobial peptides</h2>
+  <div class="content">
+  <div class="split">
+  <div>
+  <ul>
+  <li>Up to ten amino acids: roughly ten trillion candidates.</li>
+  <li>Reward oracle: Random Forest activity predictor.</li>
+  <li>Count unique sequences with at least 95% predicted activity.</li>
+  <li>Reported order-of-magnitude improvement; broader UMAP coverage in Fig. 7.</li></ul></div>
+  <figure><a href="https://arxiv.org/html/2602.17827v1/figs/peptides_95pct/unique_peptides_curve.png" target="_blank"><img alt="Figure 8 · cumulative unique predicted-active peptides" src="figures/figure-8-peptides.png"/></a><figcaption>Figure 8 · cumulative unique predicted-active peptides · <a href="https://arxiv.org/html/2602.17827v1/figs/peptides_95pct/unique_peptides_curve.png" target="_blank">Original image</a></figcaption></figure></div>
+  <p class="small">Predicted activity is not experimental validation. Original Figure 7: <a href="https://arxiv.org/pdf/2602.17827#page=10" target="_blank">paper p. 10</a>.</p></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · §4 · Figs. 7–8</span><span>15 / 17</span></div></section>
+
+
+
+
+<section class="slide" data-layout="16" data-index="16">
+  <div class="topline"><span class="section">16 · Discussion</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title">Discussion and personal perspective</h2>
+  <div class="content">
+  <div class="split">
+  <div>
+  <h3>Strengths</h3>
+  <ul>
+  <li>Novel and mathematically elegant approach to exploration.</li>
+  <li>Explicit allocation-based attraction and repulsion.</li>
+  <li>Theoretically characterized complementary distribution and equilibrium.</li>
+  <li>Strong reported improvements in sample efficiency.</li></ul>
+  <h3>Authors’ future work</h3>
+  <ul>
+  <li>Curiosity-driven, nonstationary rewards within DTB.</li>
+  <li>Improved weighting of the two sample sources.</li></ul></div>
+  <div>
+  <h3>Limitations / my perspective</h3>
+  <ul>
+  <li>Sensitivity to the choice of \(\alpha\) and \(\beta\), affecting the scope and diversity of exploration.</li>
+  <li>Effectiveness in extremely sparse reward landscapes with highly isolated modes remains an open question.</li>
+  <li>Escaping a collapsed region does not guarantee efficient discovery of other high-reward modes.</li>
+  <li>Stronger theoretical guarantees on mode discovery, sample complexity, and joint training convergence are worth investigating.</li></ul></div></div>
+  <p class="take">Knowing where not to explore is not the same as knowing where to explore next.</p></div>
+  <div class="cite"><span>Dall’Antonia et al. (2026) · §5 · Appendix D · presenter analysis</span><span>16 / 17</span></div></section>
+
+<section class="slide" data-layout="17" data-index="17">
+  <div class="topline"><span class="section">17 · Questions</span><span>Avoid What You Know</span></div>
+  <h2 class="slide-title" style="visibility:hidden;font-size:1px;margin:0">Questions</h2>
+  <div class="content" style="align-items:center;text-align:center;gap:20px">
+    <div class="title-mark"><i></i><i></i><i></i></div>
+    <h1 style="font-size:84px;margin:0">Thank you!</h1>
+    <p style="font-size:32px;color:var(--blue)">Questions?</p>
+  </div>
+  <div class="cite"><span>Avoid What You Know · GFlowNets paper presentation</span><span>17 / 17</span></div>
+</section>
+
+</div><nav><button onclick="go(-1)">← Previous</button><span id="counter">1 / 17</span><button onclick="go(1)">Next →</button><div class="spacer"></div><button onclick="fullscreen()">Full screen</button><a href="https://arxiv.org/pdf/2602.17827" target="_blank">Paper ↗</a></nav>
+<script>const slides=[...document.querySelectorAll('.slide')];let i=0;
+slides.forEach((slide,index)=>{
+ slide.dataset.index=index+1;
+ slide.classList.toggle('active',index===0);
+ const section=slide.querySelector('.section');
+ if(section) section.textContent=String(index+1).padStart(2,'0')+' · '+section.textContent.replace(/^\d+\s*·\s*/, '');
+ const footer=slide.querySelector('.cite span:last-child');
+ if(footer) footer.textContent=(index+1)+' / '+slides.length;
+});
+const stage=document.querySelector('#stage');function resize(){stage.style.setProperty('--scale',Math.min(innerWidth/1280,(innerHeight-56)/720));}
+
+function fit(){const s=slides[i],c=s.querySelector('.content');c.style.zoom='1';const available=s.clientHeight-38-33-s.querySelector('.topline').offsetHeight-18-s.querySelector('.slide-title').offsetHeight-25-s.querySelector('.cite').offsetHeight-8-(s.classList.contains('cover-slide')?60:0);const kids=[...c.children];const actual=kids.reduce((h,e)=>{const st=getComputedStyle(e);return h+e.offsetHeight+parseFloat(st.marginTop||0)+parseFloat(st.marginBottom||0)},0)+Math.max(0,kids.length-1)*parseFloat(getComputedStyle(c).rowGap||0);const z=Math.min(1,available/Math.max(actual,1));if(z<1)c.style.zoom=String(z);return {index:i+1,zoom:z,scroll:s.scrollHeight,height:s.clientHeight};}
+
+function show(n){slides[i].classList.remove('active');i=Math.max(0,Math.min(slides.length-1,n));slides[i].classList.add('active');document.querySelector('#counter').textContent=(i+1)+' / '+slides.length;document.querySelector('#progress').style.width=((i+1)/slides.length*100)+'%';fit();}
+
+function go(d){show(i+d)}
+
+function fullscreen(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}addEventListener('resize',resize);document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)&&e.target.tagName!=='BUTTON'){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);if(e.key.toLowerCase()==='f')fullscreen()});resize();show(0);addEventListener('load',()=>fit());
+</script>
+<script>function setMode(n){const weights=[[.75,.45,1],[1.04,.14,.12],[1.35,.035,.025],[.75,.45,1]];const curve=(w)=>{let vals=Array.from({length:471},(_,j)=>w.reduce((a,v,k)=>a+v*Math.exp(-Math.pow((j/470-[.18,.48,.81][k])/[.055,.045,.055][k],2)/2),0));let sum=vals.reduce((a,b)=>a+b,0);return vals.map((v,j)=>(j?'L':'M')+(45+j)+','+(245-v/sum*11000)).join(' ')};document.getElementById('targetcurve').setAttribute('d',curve(weights[0]));const p=document.getElementById('learncurve');p.setAttribute('d',curve(weights[n]));p.style.opacity=n?1:0;document.querySelectorAll('.mode-tabs button').forEach((b,j)=>{b.classList.toggle('selected',j===n);b.setAttribute('aria-pressed',j===n)});document.getElementById('modecaption').textContent=['The desired multimodal target.','One mode dominates early samples.','Sampling bias reinforces the discovered mode.','Ideal: the canonical distribution matches the target.'][n];let dots='';if(n===1||n===2){for(let j=0;j<(n===1?16:26);j++){let x=96+(j*17)%64;dots+=`<circle cx="${x}" cy="${252+j%3*5}" r="2.2" fill="var(--blue)"/>`}if(n===1)dots+='<circle cx="270" cy="255" r="2.2" fill="var(--blue)"/><circle cx="425" cy="253" r="2.2" fill="var(--blue)"/>'}document.getElementById('sampledots').innerHTML=dots}if(document.getElementById('targetcurve'))setMode(0);
+</script>
+</body></html>
